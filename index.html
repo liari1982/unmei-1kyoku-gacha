@@ -500,14 +500,14 @@
 <body>
   <div class="container">
     <h1>運命の1曲ガチャ</h1>
-    <p class="subtitle">マイナー・カップリング・ソロ/ユニット中心・少なめ再生優先</p>
+    <p class="subtitle">今のあなたにピッタリな1曲と出会うランダムガチャ</p>
 
     <div class="stage">
       <div id="noteLayer" class="note-layer"></div>
 
       <div class="rect-machine">
         <div class="rect-header">
-          <span class="genre-plate">STARTO DEEP</span>
+          <span class="genre-plate">FATE TRACK</span>
         </div>
 
         <div id="rectWindow" class="rect-window">
@@ -526,7 +526,7 @@
         <div class="rect-deck">
           <div class="coin-box">
             <div class="coin-slot-line"></div>
-            <div id="trackCountLabel" class="coin-label">TRACKS</div>
+            <div id="trackCountLabel" class="coin-label">60 TRACKS</div>
           </div>
           <div class="crank-wrap">
             <div id="crankWheel" class="crank-wheel">
@@ -569,9 +569,70 @@
     </div>
   </div>
 
-  <script src="./tracks.js"></script>
   <script>
-    const TRACK_LIST = typeof DEEP_TRACKS !== "undefined" ? DEEP_TRACKS : [];
+    const DEEP_TRACKS = [
+      { id: "d01", artist: "Aぇ! group", song: "怪進撃", kind: "カップリング", release: "『BOYZ』収録", mood: "エレクトロ・疾走", plays: 320000, note: "ボカロ感とエッジの効いたシンセがクセになる一曲。知ってる人が出たらすぐ語りたくなる。" },
+      { id: "d02", artist: "なにわ男子", song: "ちゅきちゅきハリケーン", kind: "カップリング", release: "『ハッピーサプライズ』収録", mood: "ハイテンション・ポップ", plays: 1850000, note: "コールと振り付けの中毒性が抜群。盛り上がると一気に温度が上がる。" },
+      { id: "d03", artist: "Snow Man", song: "君の彼氏になりたい。", kind: "カップリング", release: "『KISSIN' MY LIPS / Stories』収録", mood: "甘口・ポップ", plays: 2400000, note: "セリフや掛け合いの可愛さが詰まった一曲。違う甘さが刺さる。" },
+      { id: "d04", artist: "SixTONES", song: "Strawberry Breakfast", kind: "カップリング", release: "『僕が僕じゃないみたいだ』収録", mood: "R&B・グルーヴ", plays: 1450000, note: "おしゃれなR&Bサウンドと軽やかなボーカルが心地よい一曲。朝の気分にも合う。" },
+      { id: "d05", artist: "King & Prince", song: "Bounce To Night", kind: "アルバム曲", release: "1stアルバム収録", mood: "ダンス・クール", plays: 980000, note: "クールなダンス曲として根強い支持がある一曲。" },
+      { id: "d06", artist: "Travis Japan", song: "LEVEL UP", kind: "楽曲", release: "配信・収録曲", mood: "ダンス・クール", plays: 890000, note: "タイトなビートと洗練されたパフォーマンス感が光る一曲。" },
+      { id: "d07", artist: "timelesz", song: "RIGHT NEXT TO YOU", kind: "楽曲", release: "アルバム・収録曲", mood: "R&B・ミディアム", plays: 760000, note: "大人っぽいグルーヴとコーラスワークが際立つ、じっくり聴きたい一曲。" },
+      { id: "d08", artist: "Hey! Say! JUMP", song: "我 I Need You", kind: "カップリング / 企画", release: "『Chau♯ / 我 I Need You』収録", mood: "コミカル・ポップ", plays: 1650000, note: "一度聴いたら耳から離れないフックの強いフレーズが魅力。" },
+      { id: "d09", artist: "嵐", song: "Still...", kind: "カップリング", release: "『アオゾラペダル』収録", mood: "切ない・バラード", plays: 2200000, note: "エモさが一気に押し寄せる一曲。" },
+      { id: "d10", artist: "中島健人", song: "CANDY 〜Can U be my BABY〜", kind: "カップリング", release: "ソロ曲・収録盤", mood: "ファンタジー・ポップ", plays: 1120000, note: "世界観の振り切り方が唯一無二の一曲。" },
+      { id: "d11", artist: "赤西仁 × 上田竜也", song: "Butterfly", kind: "ユニット曲", release: "収録アルバム／公演曲", mood: "ドラマチック・ロック", plays: 640000, note: "ユニットならではのケミストリーとドラマチックな展開が光る一曲。" },
+      { id: "d12", artist: "堂本剛", song: "溺愛ロジック", kind: "ソロ曲", release: "ソロ作品・収録曲", mood: "ファンク・グルーヴ", plays: 410000, note: "独自のファンク感とリリックが光る一曲。掘るほど味が出る。" },
+      { id: "d13", artist: "坂本昌行", song: "コバルトブルー", kind: "ソロ曲", release: "ソロ作品・収録曲", mood: "クール・大人", plays: 290000, note: "落ち着いた大人の色気と歌唱力が味わえるソロ曲。" },
+      { id: "d14", artist: "V6", song: "I CAN", kind: "楽曲", release: "収録シングル／アルバム", mood: "疾走・ポップ", plays: 720000, note: "前向きな疾走感と爽快さがあり、ふと聴くと元気をもらえる一曲。" },
+      { id: "d15", artist: "嵐", song: "虹", kind: "ソロ曲（二宮和也）", release: "『Time』収録", mood: "温かみ・ピアノ", plays: 1350000, note: "シンプルで優しいメロディが心に沁みるソロ曲。" },
+      { id: "d16", artist: "嵐", song: "STORY", kind: "カップリング", release: "『つなぐ』収録", mood: "ミディアム・エモ", plays: 530000, note: "丁寧なアレンジと歌詞が光るカップリング。" },
+      { id: "d17", artist: "SixTONES", song: "WHIP THAT", kind: "カップリング", release: "『こっから』収録", mood: "ハイテンション・パーティ", plays: 1920000, note: "一気にテンションをぶち上げるアッパーな一曲。" },
+      { id: "d18", artist: "Snow Man", song: "ナミダの海を越えて行け", kind: "アルバム曲", release: "『Snow Mania S1』収録", mood: "エモ・青春", plays: 1580000, note: "グループの歩みや温度感が伝わってくるアルバム曲。" },
+      { id: "d19", artist: "なにわ男子", song: "2Faced", kind: "カップリング", release: "『1st Love』周辺／収録曲", mood: "クール・ダンス", plays: 680000, note: "クールな表情が見られるギャップ曲。" },
+      { id: "d20", artist: "Aぇ! group", song: "Firebird", kind: "オリジナル曲", release: "グループ楽曲", mood: "ロック・情熱", plays: 920000, note: "熱いバンドサウンドとボーカルの力強さが際立つ一曲。" },
+      { id: "d21", artist: "Travis Japan", song: "夢のHollywood", kind: "オリジナル曲", release: "グループ楽曲", mood: "華やか・ショー", plays: 1280000, note: "華やかなショー感とストーリー性がある一曲。" },
+      { id: "d22", artist: "King & Prince", song: "Glass Flower", kind: "カップリング", release: "シングルカップリング", mood: "切ない・バラード", plays: 840000, note: "繊細で儚いメロディが印象的なバラード。" },
+      { id: "d23", artist: "Hey! Say! JUMP", song: "スパデリ（Speed It Up）", kind: "楽曲", release: "収録アルバム／シングル", mood: "クール・ダンス", plays: 1150000, note: "スタイリッシュなビートとキレのある雰囲気が魅力の一曲。" },
+      { id: "d24", artist: "timelesz", song: "Anthem", kind: "楽曲", release: "配信・収録曲", mood: "力強い・応援", plays: 790000, note: "まっすぐなメッセージと高揚感があり、気持ちを切り替えたいときに効く一曲。" },
+      { id: "d25", artist: "関西ジュニア", song: "関西アイランド", kind: "ジュニア曲", release: "ジュニア楽曲", mood: "わちゃわちゃ・お祭り", plays: 1420000, note: "関西ならではの賑やかさと一体感があり、思わず笑顔になる一曲。" },
+      { id: "d26", artist: "ジュニア", song: "Love so sweet / アレンジ系", kind: "企画枠", release: "公演・企画セレクト", mood: "エモ・懐かし", plays: 380000, note: "特定の文脈や公演の記憶と結びつきやすいセレクト枠。" },
+      { id: "d27", artist: "嵐", song: "Love Situation", kind: "アルバム曲", release: "『TIME』収録", mood: "ポップ・おしゃれ", plays: 1520000, note: "ポップでキャッチーな曲調の中に遊び心が詰まったアルバム曲。" },
+      { id: "d28", artist: "SixTONES", song: "S.I.X", kind: "カップリング", release: "『Imitation Rain』収録", mood: "重厚・ロック", plays: 1310000, note: "重厚なサウンドと疾走感が合わさったロックナンバー。" },
+      { id: "d29", artist: "Snow Man", song: "ひらりと桜", kind: "オリジナル曲", release: "グループ楽曲", mood: "和風・エモ", plays: 1740000, note: "和の情緒と切なさが溶け合う一曲。" },
+      { id: "d30", artist: "なにわ男子", song: "ダイヤモンドスマイル", kind: "オリジナル曲", release: "グループ楽曲", mood: "きらめき・ポップ", plays: 1690000, note: "まっすぐなきらめきが詰まった一曲。聴いた瞬間に空気が明るくなる。" },
+      { id: "d31", artist: "なにわ男子", song: "恋やけどめ", kind: "カップリング", release: "『1st Love』収録", mood: "甘酸っぱい・ポップ", plays: 950000, note: "甘酸っぱい歌詞と弾むビートが心地よい一曲。" },
+      { id: "d32", artist: "なにわ男子", song: "Naughty Girl", kind: "楽曲", release: "収録アルバム／シングル", mood: "クール・ダンス", plays: 740000, note: "大人っぽい表情が光る一曲。ギャップで刺さる。" },
+      { id: "d33", artist: "なにわ男子", song: "Time View 〜未来の景色〜", kind: "カップリング", release: "『初心LOVE』収録", mood: "エモ・ミディアム", plays: 880000, note: "未来へ向かうまっすぐな温度感が伝わるカップリング。" },
+      { id: "d34", artist: "Snow Man", song: "P.M.G.", kind: "ユニット曲", release: "『Snow Mania S1』収録", mood: "クール・ダンス", plays: 1120000, note: "ユニットならではの洗練された空気感とキレのあるサウンドが魅力。" },
+      { id: "d35", artist: "Snow Man", song: "360m", kind: "ユニット曲", release: "『Snow Mania S1』収録", mood: "切ない・バラード", plays: 970000, note: "繊細なメロディと感情の乗せ方が印象的なバラード。" },
+      { id: "d36", artist: "Snow Man", song: "JUICY", kind: "アルバム曲", release: "『Snow Labo. S2』収録", mood: "グルーヴ・ポップ", plays: 1540000, note: "中毒性の高いリフレインとグルーヴ感で、気分を上げたいときにぴったり。" },
+      { id: "d37", artist: "SixTONES", song: "うやむや", kind: "カップリング", release: "『NEW ERA』収録", mood: "切ない・R&B", plays: 1090000, note: "切なさと色気が混ざるミディアムナンバー。" },
+      { id: "d38", artist: "SixTONES", song: "僕が僕じゃないみたいだ / アコースティック系", kind: "アレンジ枠", release: "公演・企画セレクト", mood: "エモ・しっぽり", plays: 430000, note: "いつもと違う空気感で聴けるセレクト枠。" },
+      { id: "d39", artist: "SixTONES", song: "OPA!", kind: "カップリング", release: "『マスカラ』収録", mood: "お祭り・ハイテンション", plays: 1230000, note: "一気にテンションが跳ね上がるアッパー曲。" },
+      { id: "d40", artist: "King & Prince", song: "Super Duper Crazy", kind: "カップリング", release: "『恋降る月夜に君想ふ』収録", mood: "ハッピー・ポップ", plays: 1180000, note: "多幸感あふれるメロディと軽快さで、気分が明るくなる一曲。" },
+      { id: "d41", artist: "King & Prince", song: "Moon Lover", kind: "アルバム曲", release: "収録アルバム", mood: "ドラマチック・ポップ", plays: 760000, note: "幻想的でドラマチックな展開が光るアルバム曲。" },
+      { id: "d42", artist: "King & Prince", song: "ichiban", kind: "アルバム曲", release: "『Made in』収録", mood: "重厚・ダンス", plays: 1980000, note: "重厚なビートと圧倒的な熱量が印象的なナンバー。" },
+      { id: "d43", artist: "Aぇ! group", song: "Aぇ! LAND", kind: "オリジナル曲", release: "グループ楽曲", mood: "わちゃわちゃ・ポップ", plays: 690000, note: "グループならではの賑やかさと楽しさが詰まった一曲。" },
+      { id: "d44", artist: "Aぇ! group", song: "Stray dogs.", kind: "オリジナル曲", release: "グループ楽曲", mood: "ロック・疾走", plays: 780000, note: "荒々しさと疾走感が合わさったロックナンバー。" },
+      { id: "d45", artist: "Travis Japan", song: "Lock Lock", kind: "オリジナル曲", release: "グループ楽曲", mood: "クール・ダンス", plays: 830000, note: "キレのあるビートとクールな世界観が光る一曲。" },
+      { id: "d46", artist: "Travis Japan", song: "Moving Pieces", kind: "楽曲", release: "配信・収録曲", mood: "スタイリッシュ・ポップ", plays: 940000, note: "洗練されたグルーヴと伸びやかなボーカルが心地よいナンバー。" },
+      { id: "d47", artist: "timelesz", song: "ぎゅっと", kind: "シングル / 楽曲", release: "収録シングル／アルバム", mood: "温かみ・ポップ", plays: 1360000, note: "優しいメッセージと温もりがあり、ふとした瞬間に刺さる一曲。" },
+      { id: "d48", artist: "Hey! Say! JUMP", song: "Your Song", kind: "シングル / 楽曲", release: "収録シングル／アルバム", mood: "エモ・ミディアム", plays: 1290000, note: "まっすぐな歌とメロディが胸に響く一曲。" },
+      { id: "d49", artist: "Hey! Say! JUMP", song: "ウィークエンダー", kind: "シングル / 楽曲", release: "収録シングル／アルバム", mood: "疾走・ポップ", plays: 1620000, note: "週末の高揚感と疾走感があふれる定番アッパー曲。" },
+      { id: "d50", artist: "嵐", song: "5×20 / 収録盤周辺", kind: "セレクト枠", release: "収録盤セレクト", mood: "エモ・感謝", plays: 560000, note: "節目の空気感や思い出と結びつきやすい一曲。" },
+      { id: "d51", artist: "嵐", song: "君のために僕がいる", kind: "シングル / 楽曲", release: "収録シングル／アルバム", mood: "爽やか・青春", plays: 1470000, note: "爽やかでまっすぐな疾走感があり、聴くと元気をもらえる一曲。" },
+      { id: "d52", artist: "嵐", song: "言葉より大切なもの", kind: "シングル / 楽曲", release: "収録シングル／アルバム", mood: "前向き・ポップ", plays: 1590000, note: "ストレートな言葉と明るい推進力で、背中を押してくれる一曲。" },
+      { id: "d53", artist: "堂本光一", song: "Deep in your heart", kind: "ソロ曲", release: "ソロ作品・収録曲", mood: "ドラマチック・バラード", plays: 480000, note: "ドラマチックな旋律と表現力が光るソロ曲。" },
+      { id: "d54", artist: "井ノ原快彦", song: "春景色", kind: "ソロ曲", release: "ソロ作品・収録曲", mood: "穏やか・アコースティック", plays: 270000, note: "落ち着いた温かさと優しさが広がる一曲。" },
+      { id: "d55", artist: "長野博", song: "Take Me Higher / セレクト系", kind: "セレクト枠", release: "公演・企画セレクト", mood: "爽やか・ポップ", plays: 350000, note: "軽やかで前向きな空気が流れるセレクト枠。" },
+      { id: "d56", artist: "ジュニア", song: "Cosmic Melody", kind: "ジュニア曲", release: "ジュニア楽曲", mood: "きらめき・ポップ", plays: 610000, note: "幻想的でロマンチックなメロディが印象的な一曲。" },
+      { id: "d57", artist: "関西ジュニア", song: "バンバンッ!!", kind: "ジュニア曲", release: "ジュニア楽曲", mood: "お祭り・疾走", plays: 1190000, note: "一気に盛り上がれるお祭り感と熱量がある一曲。" },
+      { id: "d58", artist: "なにわ男子", song: "2ステ！", kind: "カップリング", release: "『Special Kiss』収録", mood: "ポップ・軽快", plays: 820000, note: "軽快なリズムと可愛らしさが詰まったカップリング。" },
+      { id: "d59", artist: "SixTONES", song: "Good Luck! / 収録枠", kind: "収録枠", release: "『Good Luck! / ふたり』収録", mood: "前向き・ポップ", plays: 910000, note: "明るい推進力と遊び心が合わさった一曲。" },
+      { id: "d60", artist: "Snow Man", song: "タペストリー / 収録枠", kind: "収録枠", release: "『タペストリー / W』収録", mood: "エモ・ミディアム", plays: 1050000, note: "切なさと美しさが溶け合う、余韻が残る一曲。" }
+    ];
+
     const NOTES = ["♪", "♫", "♬", "♩", "♭", "♯"];
     const NOTE_COLORS = ["#2563eb", "#0284c7", "#7c3aed", "#06b6d4", "#ec4899", "#f59e0b"];
 
@@ -599,7 +660,7 @@
     const historyListEl = document.getElementById("historyList");
 
     if (trackCountLabelEl) {
-      trackCountLabelEl.textContent = `${TRACK_LIST.length} TRACKS`;
+      trackCountLabelEl.textContent = `${DEEP_TRACKS.length} TRACKS`;
     }
 
     function formatPlays(n) {
@@ -610,10 +671,9 @@
     }
 
     function buildWeightedShuffledDeck() {
-      if (TRACK_LIST.length === 0) return [];
-      const maxPlays = Math.max(...TRACK_LIST.map((t) => t.plays));
+      const maxPlays = Math.max(...DEEP_TRACKS.map((t) => t.plays));
       const pool = [];
-      for (const track of TRACK_LIST) {
+      for (const track of DEEP_TRACKS) {
         const ratio = (maxPlays - track.plays + 400000) / (maxPlays + 400000);
         const copies = Math.max(1, Math.min(6, Math.round(ratio * 6)));
         for (let i = 0; i < copies; i++) {
@@ -635,7 +695,6 @@
     }
 
     function pickNextTrack() {
-      if (TRACK_LIST.length === 0) return null;
       if (deck.length === 0) {
         deck = buildWeightedShuffledDeck();
       }
@@ -716,7 +775,7 @@
     }
 
     spinBtnEl.addEventListener("click", () => {
-      if (isSpinning || TRACK_LIST.length === 0) return;
+      if (isSpinning || DEEP_TRACKS.length === 0) return;
 
       isSpinning = true;
       spinBtnEl.disabled = true;
@@ -746,15 +805,11 @@
         spawnMusicNotes(28);
 
         const picked = pickNextTrack();
-        if (picked) {
-          history = [picked, ...history.slice(0, 4)];
-        }
+        history = [picked, ...history.slice(0, 4)];
 
         setTimeout(() => {
-          if (picked) {
-            renderPop(picked);
-            renderHistory();
-          }
+          renderPop(picked);
+          renderHistory();
           spinBtnEl.disabled = false;
           spinBtnEl.textContent = "もう一度回す";
           isSpinning = false;
